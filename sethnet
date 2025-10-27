@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏋️‍♂️ คู่มือรูทีนการออกกำลังกาย 8-Bit Fitness</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 🎨 Pixel Art Style CSS */
+        
+        :root {
+            /* สีหลักที่ใช้ในสไตล์ Pixel Art */
+            --pixel-bg: #e0f8cf; /* พื้นหลังสีเขียวอ่อน (Gameboy Green) */
+            --pixel-border: #31682e; /* สีขอบเข้ม */
+            --pixel-primary: #1e8738; /* สีหลัก (ปุ่ม Start) */
+            --pixel-secondary: #cc0000; /* สีรอง (ปุ่ม Stop/Timer) */
+            --pixel-text: #0f380f; /* สีตัวอักษรเข้ม */
+            --max-width: 800px; /* ความกว้างสูงสุดที่เหมาะสมสำหรับแอป */
+        }
+        
+        body {
+            /* ใช้ฟอนต์ Pixel Art */
+            font-family: 'VT323', monospace;
+            margin: 0;
+            padding: 20px;
+            background-color: #0f380f; /* พื้นหลังเข้มภายนอก UI */
+            color: var(--pixel-text);
+            -webkit-font-smoothing: none;
+            font-size: 20px;
+            
+            /* การจัดกึ่งกลางและการจำกัดความกว้างของ Container */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* เริ่มจากด้านบน */
+            min-height: 100vh;
+        }
+
+        /* Container หลักที่จำกัดความกว้างและมีสไตล์ Pixel Art */
+        .main-container {
+            width: 100%;
+            max-width: var(--max-width); /* จำกัดความกว้าง */
+            padding: 20px;
+            background-color: var(--pixel-bg);
+            border: 8px solid var(--pixel-border);
+            border-radius: 0;
+            box-shadow: 12px 12px 0px 0px #000; /* เพิ่มเงาให้ดูโดดเด่น */
+            margin-top: 20px; /* เว้นด้านบนเล็กน้อย */
+        }
+        
+        h1 {
+            color: var(--pixel-text);
+            border-bottom: 4px solid var(--pixel-primary);
+            padding-bottom: 10px;
+            text-shadow: 2px 2px #5f5f5f;
+            font-size: 2.5em;
+            text-align: center; /* จัดกึ่งกลางหัวข้อหลัก */
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: var(--pixel-primary);
+            margin-top: 30px;
+            text-shadow: 1px 1px var(--pixel-text);
+            font-size: 1.8em;
+        }
+        
+        .routine-section {
+            background-color: #c9d8bd; 
+            padding: 15px; /* ลด padding ลงเล็กน้อย */
+            margin-bottom: 25px;
+            border: 4px solid var(--pixel-border); 
+            border-radius: 0; 
+            box-shadow: 6px 6px 0px 0px var(--pixel-border); /* ลดขนาดเงาลงเล็กน้อย */
+        }
+        
+        .activity {
+            border: 3px solid var(--pixel-text);
+            background-color: #f7fff1; 
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .activity h3 {
+            color: var(--pixel-text);
+            margin: 0 0 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.4em;
+            flex-wrap: wrap; /* รองรับมือถือ */
+        }
+        
+        .timer-info {
+            font-weight: bold;
+            color: var(--pixel-secondary);
+            text-shadow: 1px 1px #ff8888;
+        }
+        
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            /* เพิ่มความยืดหยุ่นสำหรับมือถือ */
+            flex-wrap: wrap; 
+        }
+        
+        .timer-display {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: var(--pixel-secondary);
+            min-width: 100px;
+            text-align: center;
+            border: 3px solid var(--pixel-text);
+            background-color: #90a07e; 
+            padding: 5px;
+            border-radius: 0;
+            text-shadow: 1px 1px #000;
+        }
+        
+        /* สไตล์ปุ่มกด */
+        button {
+            background-color: var(--pixel-primary);
+            color: var(--pixel-bg);
+            border: 3px solid var(--pixel-text);
+            padding: 8px 15px;
+            border-radius: 0; 
+            cursor: pointer;
+            transition: none; 
+            font-family: 'VT323', monospace;
+            font-size: 1em;
+            box-shadow: 3px 3px 0px 0px var(--pixel-text); 
+        }
+
+        button:active {
+            box-shadow: 1px 1px 0px 0px var(--pixel-text); 
+            transform: translate(2px, 2px);
+        }
+        
+        button:hover {
+            background-color: #2eaf4f; 
+        }
+        
+        /* สไตล์ปุ่มหยุด */
+        button[style*="background-color: var(--pixel-secondary)"] {
+            box-shadow: 3px 3px 0px 0px var(--pixel-text);
+        }
+        
+        .video-box {
+            margin-top: 10px;
+            padding: 5px;
+            border: 3px solid var(--pixel-border);
+            background-color: var(--pixel-text); 
+        }
+        .video-box iframe {
+            width: 100%;
+            max-width: 560px;
+            height: 315px;
+            border: none;
+            border-radius: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+
+        <h1>คู่มือรูทีนการออกกำลังกายและการผ่อนคลาย (8-BIT FITNESS) 🎮</h1>
+
+        <div class="routine-section">
+            <h2>ส่วนที่ 1: Morning Kickstart ☀️</h2>
+            <p>วัตถุประสงค์: กระตุ้นร่างกายให้ตื่นตัว, เพิ่มพลังงาน, ยืดเหยียดกล้ามเนื้อเชิงพลวัต</p>
+            <div id="morning-routine">
+                </div>
+        </div>
+
+        <div class="routine-section">
+            <h2>ส่วนที่ 2: Evening Restoration Routine 🌙</h2>
+            <p>วัตถุประสงค์: ผ่อนคลายกล้ามเนื้อ, กระตุ้นระบบประสาทพาราซิมพาเทติก</p>
+            <div id="evening-routine">
+                </div>
+        </div>
+
+        <div class="routine-section">
+            <h2>ส่วนที่ 3: โปรโตคอลการฝึก Kegel 💪</h2>
+            <p>วัตถุประสงค์: เสริมความแข็งแรงกล้ามเนื้ออุ้งเชิงกราน</p>
+            <div id="kegel-routine">
+                </div>
+        </div>
+    
+    </div> <audio id="beep-sound" src="data:audio/wav;base64,UklGRl9QDwsXQVZFUk0gQk8zS0UgVkVSU0lPTiAxLjAgUklG..."></audio>
+    <audio id="finish-sound" src="data:audio/wav;base64,UklGRr1TDwsXQVZFUk0gQk8zS0UgVkVSU0lPTiAxLjAgUklG..."></audio>
+
+
+    <script>
+        // ข้อมูลรูทีนการออกกำลังกายทั้งหมด (ใช้ข้อมูลเดิมที่ถูกต้องแล้ว)
+        const routines = {
+            morning: [
+                {
+                    name: "Hydrate & Intend",
+                    time: 60, // 1:00 นาที
+                    desc: "ดื่มน้ำ 1 แก้ว. คิดถึง 3 สิ่งที่รู้สึกขอบคุณ และตั้งเป้าหมายง่ายๆ 1 อย่างสำหรับวันนี้.",
+                    youtubeId: null
+                },
+                {
+                    name: "Dynamic Warm-up",
+                    time: 60, // 1:00 นาที
+                    desc: "ยืนอยู่กับที่ เดินย่ำ หรือจ็อกกิ้งเบาๆ พร้อมแกว่งแขนและบิดลำตัวเบาๆ เพื่อเพิ่มการไหลเวียนโลหิต.",
+                    youtubeId: null
+                },
+                {
+                    name: "Downward Dog Flow (Walk)",
+                    time: 60, // 1:00 นาที
+                    desc: "เริ่มจากท่ายืน. ก้าวไปด้านหลังเข้าสู่ท่า Downward Dog. ค่อยๆ เดินย่ำเท้าสลับซ้ายขวา 5-10 ครั้ง.",
+                    // ตัวอย่าง Downward Dog Walk (สมมติว่าต้องการช่วง 0:15 - 0:45)
+                    youtubeId: '8sud3Ep1rBE',
+                    start: 83,
+                    end: 200
+                },
+                {
+                    name: "Low Lunge Progression",
+                    time: 120, // 2:00 นาที
+                    desc: "ก้าวเท้าขวามาด้านหน้าข้างมือขวา (Low Lunge) เพื่อยืด Hip Flexor ของขาหลัง. ใช้ศอกขวาดันเข่าขวาออกด้านข้าง 2-3 ครั้ง. ทำซ้ำด้านซ้าย.",
+                    // วิดีโอ Low Lunge (ต้องการช่วง 0:25 - 1:45)
+                    youtubeId: 'c2N4yXXVNOs',
+                    start: 25,
+                    end: 105 
+                },
+                {
+                    name: "Cat-Cow Spine Mobility",
+                    time: 60, // 1:00 นาที
+                    desc: "อยู่ในท่าคลาน. หายใจเข้า: แอ่นหลัง (Cow). หายใจออก: โก่งหลัง (Cat). ทำซ้ำ 5-10 รอบตามจังหวะการหายใจ.",
+                    // วิดีโอ Cat-Cow (ต้องการช่วง 0:10 - 0:55)
+                    youtubeId: 'tT00XNqJ3uA',
+                    start: 80,
+                    end: 140
+                },
+                {
+                    name: "Asian Squat (Mobility)",
+                    time: 90, // 1:30 นาที
+                    desc: "ย่อตัวลงในท่า Squat ให้ลึกที่สุดเท่าที่ทำได้. ใช้ศอกดันเข่าออก. ค้างท่าไว้ 30 วินาที จากนั้นโยกตัวไปด้านข้างซ้ายขวา 30 วินาที.",
+                    // วิดีโอ Asian Squat (ต้องการช่วง 0:30 - 1:30)
+                    youtubeId: 'a6Na67zUMZk',
+                    start: 35,
+                    end: 90
+                },
+                {
+                    name: "Chest Opener & Twist",
+                    time: 90, // 1:30 นาที
+                    desc: "ยืนตรง. ประสานนิ้วมือไว้ด้านหลัง ดึงสะบักเข้าหากัน. จากนั้นทำท่า Open-Arm Twist (บิดลำตัว) สลับซ้ายขวา.",
+                    youtubeId: null 
+                },
+                {
+                    name: "Centering Breathwork",
+                    time: 60, // 1:00 นาที
+                    desc: "หายใจเข้าลึกๆ ทางจมูก นับ 4, กลั้นหายใจ นับ 4, หายใจออกช้าๆ ทางปาก/จมูก นับ 6. ทำซ้ำ 10 ครั้ง.",
+                    youtubeId: null
+                }
+            ],
+            evening: [
+                {
+                    name: "Child's Pose",
+                    time: 120, // 2:00 นาที
+                    desc: "นั่งคุกเข่า, แยกเข่ากว้าง, พับลำตัวไปด้านหน้า, วางหน้าผากลงบนพื้น. ยืดแขนไปด้านหน้า หรือวางแขนแนบลำตัว.",
+                    youtubeId: 'kH12QrSGedM',
+                    start: 2,
+                    end: 90
+                },
+                {
+                    name: "Thread the Needle",
+                    time: 180, // 3:00 นาที (1:30 ต่อข้าง)
+                    desc: "เริ่มจากท่าคลาน. สอดแขนขวาใต้รักแร้ซ้าย, วางไหล่ขวาและแก้มขวาลงบนพื้น. ทำซ้ำอีกข้าง.",
+                    // วิดีโอ Thread the Needle (ต้องการช่วง 0:10 - 1:30)
+                    youtubeId: 'SkQhKf74nZk',
+                    start: 10,
+                    end: 90
+                },
+                {
+                    name: "Side Lying \"T\" Twist",
+                    time: 180, // 3:00 นาที (1:30 ต่อข้าง)
+                    desc: "นอนหงาย. กางแขนออกเป็นรูปตัว T. พับเข่าทั้งสองข้างไปทางซ้าย. หันศีรษะไปทางขวา. ทำซ้ำอีกข้าง.",
+                    youtubeId: 'EHZJns1bXPM',
+                    start: 10,
+                    end: 90
+                },
+                {
+                    name: "Legs-Up-The-Wall Pose",
+                    time: 180, // 3:00 นาที
+                    desc: "นอนราบ, ยกขาทั้งสองข้างพาดผนัง. ผ่อนคลายแขนและหลัง. ท่านี้ช่วยให้ผ่อนคลายและกระตุ้นการไหลเวียนโลหิต.",
+                    // วิดีโอ Legs-Up-The-Wall Pose (ต้องการช่วง 0:15 - 1:45)
+                    youtubeId: 'vrFu9oEuF0g',
+                    start: 43,
+                    end: 105
+                },
+                {
+                    name: "Reclining Bound Angle Pose",
+                    time: 120, // 2:00 นาที
+                    desc: "นอนหงาย, ชันเข่า. ประกบฝ่าเท้าเข้าหากัน, ปล่อยให้เข่าทั้งสองข้างตกลงสู่พื้น/เตียง. วางมือไว้บนท้อง.",
+                    youtubeId: '2NzecBzvhuw',
+                    start: 1,
+                    end: 105
+                },
+                {
+                    name: "Happy Baby Pose",
+                    time: 60, // 1:00 นาที
+                    desc: "นอนหงาย. ยกเข่าขึ้นมาที่หน้าอก. กางเข่าออกด้านข้าง, ดึงฝ่าเท้าเข้าหาหน้าอก. โยกตัวซ้ายขวาเบาๆ.",
+                    // วิดีโอ Happy Baby Pose (ใช้ภาษาไทย ต้องการช่วง 0:10 - 1:00)
+                    youtubeId: 'd5waFtoyZ0M',
+                    start: 35,
+                    end: 60
+                },
+                {
+                    name: "Final Breathwork (4-4-8)",
+                    time: 120, // 2:00 นาที
+                    desc: "นอนราบ. หายใจเข้าทางจมูก นับ 4, กลั้นหายใจ นับ 4, หายใจออกทางจมูก/ปาก นับ 8. ทำซ้ำ 10 ครั้ง.",
+                    youtubeId: null
+                }
+            ],
+            kegel: [
+                {
+                    name: "Sustained Hold (เช้า/เย็น)",
+                    time: 300, // 5:00 นาที (สำหรับ 15 รอบ)
+                    desc: "เกร็ง: บีบ PFM ค้างไว้ที่ความแรงสูงสุด 5-10 วินาที. คลาย: ผ่อนคลายอย่างเต็มที่ 5-10 วินาที. (10–15 รอบ).",
+                    youtubeId: null
+                },
+                {
+                    name: "Quick Flick (กลางวัน)",
+                    time: 150, // 2:30 นาที (สำหรับ 25 รอบ)
+                    desc: "บีบ: บีบ PFM ขึ้นให้เร็วและแรงที่สุดเท่าที่จะทำได้. คลาย: คลายออกทันที และพัก 5 วินาที. (20–25 ครั้ง).",
+                    youtubeId: null
+                }
+            ]
+        };
+
+        let activeTimer = null; 
+        let timerInterval = null;
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        /**
+         * ฟังก์ชันสร้างเสียงบี๊บง่ายๆ (Sine wave)
+         */
+        function playSound(duration, frequency, volume = 0.5) {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.type = 'sine'; 
+            oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+
+            gainNode.gain.setValueAtTime(volume, audioContext.currentTime);
+            
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        /**
+         * ฟังก์ชันแปลงวินาทีเป็นรูปแบบ นาที:วินาที
+         */
+        function formatTime(totalSeconds) {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        /**
+         * ฟังก์ชันสร้าง Timer สำหรับกิจกรรม
+         */
+        function createTimer(timerId, initialTime) {
+            const timerDisplay = document.getElementById(`timer-display-${timerId}`);
+            const startButton = document.getElementById(`start-button-${timerId}`);
+            let remainingTime = initialTime;
+
+            timerDisplay.textContent = formatTime(initialTime);
+
+            // ฟังก์ชันสำหรับรีเซ็ต Timer
+            const resetTimer = () => {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                activeTimer = null;
+                remainingTime = initialTime;
+                timerDisplay.textContent = formatTime(initialTime);
+                startButton.textContent = 'เริ่ม';
+                startButton.style.backgroundColor = 'var(--pixel-primary)'; /* ใช้ CSS Variable */
+                startButton.disabled = false;
+            };
+
+            startButton.addEventListener('click', () => {
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+
+                if (timerInterval && activeTimer !== timerId) {
+                    const prevTimerId = activeTimer;
+                    activeTimer = null; 
+                    
+                    const prevInitialTime = routines.morning.find(r => `morning-${routines.morning.indexOf(r)}` === prevTimerId)?.time ||
+                                            routines.evening.find(r => `evening-${routines.evening.indexOf(r)}` === prevTimerId)?.time ||
+                                            routines.kegel.find(r => `kegel-${routines.kegel.indexOf(r)}` === prevTimerId)?.time;
+                    
+                    if (prevInitialTime !== undefined) {
+                         const prevTimerDisplay = document.getElementById(`timer-display-${prevTimerId}`);
+                         const prevButton = document.getElementById(`start-button-${prevTimerId}`);
+                         clearInterval(timerInterval);
+                         timerInterval = null;
+                         prevTimerDisplay.textContent = formatTime(prevInitialTime);
+                         prevButton.textContent = 'เริ่ม';
+                         prevButton.style.backgroundColor = 'var(--pixel-primary)';
+                         prevButton.disabled = false;
+                    }
+                    
+                    activeTimer = timerId;
+                }
+
+                if (activeTimer === timerId) {
+                    // กำลังทำงาน: หยุด (กรณีที่กดปุ่มตัวเอง)
+                    resetTimer();
+                } else {
+                    // ไม่ได้ทำงาน: เริ่มต้น
+                    activeTimer = timerId;
+                    startButton.textContent = 'หยุด';
+                    startButton.style.backgroundColor = 'var(--pixel-secondary)';
+
+                    timerInterval = setInterval(() => {
+                        remainingTime--;
+                        timerDisplay.textContent = formatTime(remainingTime);
+
+                        // ** 🎶 ฟังก์ชันเสียงนับถอยหลัง 🎶 **
+                        if (remainingTime > 0 && remainingTime <= 3) {
+                            playSound(0.2, 880);
+                        } else if (remainingTime <= 0) {
+                            playSound(0.5, 440, 0.8);
+                            
+                            clearInterval(timerInterval);
+                            timerInterval = null;
+                            activeTimer = null;
+                            startButton.textContent = 'เสร็จสิ้น!';
+                            startButton.disabled = true;
+                            
+                            alert(`กิจกรรม "${document.getElementById(`activity-name-${timerId}`).textContent}" ครบเวลาแล้ว!`);
+                            
+                            setTimeout(() => {
+                                resetTimer(); 
+                                startButton.textContent = 'เริ่มใหม่';
+                            }, 3000);
+                        }
+                    }, 1000);
+                }
+            });
+        }
+
+        /**
+         * ฟังก์ชันสร้างโครงสร้าง HTML ของแต่ละกิจกรรม
+         */
+        function createActivityElement(routineKey, activity, index) {
+            const timerId = `${routineKey}-${index}`;
+            const element = document.createElement('div');
+            element.classList.add('activity');
+            
+            let videoHtml = `<p><strong>ตัวอย่าง:</strong> (ไม่มีวิดีโอเฉพาะเจาะจง)</p>`;
+
+            if (activity.youtubeId) {
+                let videoUrl = `https://www.youtube.com/embed/${activity.youtubeId}?rel=0`;
+                
+                if (activity.start !== undefined) {
+                    videoUrl += `&start=${activity.start}`;
+                }
+                if (activity.end !== undefined) {
+                    videoUrl += `&end=${activity.end}`;
+                }
+
+                videoHtml = `
+                    <div class="video-box">
+                        <p><strong>ตัวอย่างการปฏิบัติ:</strong> (ช่วงเวลา ${formatTime(activity.start || 0)} ถึง ${formatTime(activity.end || 0)})</p>
+                        <iframe 
+                            src="${videoUrl}" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                `;
+            }
+
+            let htmlContent = `
+                <h3 id="activity-name-${timerId}">
+                    ${index + 1}. ${activity.name}
+                    <span class="timer-info">เวลา: ${formatTime(activity.time)}</span>
+                </h3>
+                <p><strong>ขั้นตอน:</strong> ${activity.desc}</p>
+                
+                <div class="timer-container">
+                    <span class="timer-display" id="timer-display-${timerId}"></span>
+                    <button id="start-button-${timerId}">เริ่ม</button>
+                </div>
+                ${videoHtml}
+            `;
+
+            element.innerHTML = htmlContent;
+            document.getElementById(`${routineKey}-routine`).appendChild(element);
+
+            createTimer(timerId, activity.time);
+        }
+
+        // วนลูปสร้างกิจกรรมสำหรับทุกรูทีน
+        routines.morning.forEach((act, i) => createActivityElement('morning', act, i));
+        routines.evening.forEach((act, i) => createActivityElement('evening', act, i));
+        routines.kegel.forEach((act, i) => createActivityElement('kegel', act, i));
+
+    </script>
+
+</body>
+</html>
